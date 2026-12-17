@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "StatA",
+      "type": "clr",
+      "request": "launch",
+      "preLaunchTask": "StatA: build",
+      "program": "${workspaceFolder}/StatA/bin/x64/Debug/net48/StatA.exe",
+      "cwd": "${workspaceFolder}/StatA/bin/x64/Debug/net48",
+      "console": "internalConsole"
+    }
+  ]
+}

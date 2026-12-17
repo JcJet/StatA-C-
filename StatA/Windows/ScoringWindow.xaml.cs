@@ -25,7 +25,6 @@ using StockSharp.Algo.Storages;
 using StockSharp.Algo;
 using StockSharp.Algo.Indicators;
 using StockSharp.Messages;
-using StatA.Classes;
 using System.IO;
 using CQG;
 
@@ -200,7 +199,7 @@ namespace StatA.Windows
         private Dictionary<string, ScoringStats> CalcScoring(TimeSpan timeframe, SecuritiesSelection securityScope)
         {
             Dictionary<DateTimeOffset, Candle> Candles1, Candles2, CandlesArb;
-            DateTimeOffset Candles1_LastTime, Candles2_LastTime, CandlesArb_LastTime;
+            DateTimeOffset Candles2_LastTime;
             Dictionary<string, ScoringStats> result = new Dictionary<string, ScoringStats>();
             int iteration = 0;
             //ScoringResult.Clear();
@@ -267,9 +266,7 @@ namespace StatA.Windows
                     Candles1 = new Dictionary<DateTimeOffset, Candle>();
                     Candles2 = new Dictionary<DateTimeOffset, Candle>();
                     CandlesArb = new Dictionary<DateTimeOffset, Candle>();
-                    Candles1_LastTime = new DateTimeOffset();
                     Candles2_LastTime = new DateTimeOffset();
-                    CandlesArb_LastTime = new DateTimeOffset();
                     var spreadIndicator = new SpreadIndicator();
                     var stationarityIndicator = new Stationarity();
                     var secPair = new WeightedIndexSecurity();

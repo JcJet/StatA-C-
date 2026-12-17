@@ -23,7 +23,6 @@ using SterlingLib;
 using StockSharp.Algo;
 using StockSharp.Algo.Candles;
 using StockSharp.Algo.Indicators;
-using StockSharp.Algo.Storages;
 using StockSharp.Messages;
 using StockSharp.Xaml.Charting;
 
@@ -43,7 +42,6 @@ namespace StatA.Windows
         private ChartIndicatorElement[] chartStandardDeviationElement;
         private ChartIndicatorElement chartStochElement;
         public WindowSettings settings;
-        private IMarketDataStorage<CandleMessage> candleStorage;
         private VolumeIndicator volumeIndicator;
         private StochasticOscillator stochasticOscillator;
         //private ArbitrageIndicator arbitrageIndicator; //ComplexIndicatorValue - ошибка в метоже Draw() графика... Также как и ADX (TODO: разобраться, как разместить комплексный индикатор)
@@ -375,23 +373,6 @@ namespace StatA.Windows
         private void RefreshBtn_Click(object sender, RoutedEventArgs e)
         {
             SetCandleSource();
-        }
-
-        private void dbgGetCandles_Click(object sender, RoutedEventArgs e)
-        {
-            //var candleManagerTmp = new CandleManager(StaticData.Connector);
-            //var series = StaticData.CurrPair.FirstBasket.TimeFrame(settings.timeFrame);
-            //var candles = candleManagerTmp.GetCandles<TimeFrameCandle>(series, 100);
-            //foreach (var candle in candles)
-            //{
-            //    Debug.WriteLine(candle.ToString());
-            //}
-            //candleManagerTmp.Dispose();
-            var candles = candleStorage.Load(DateTime.Today);
-            foreach (var candle in candles)
-            {
-                Debug.WriteLine(candle.ToString());
-            }
         }
     }
 }

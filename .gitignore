@@ -1,0 +1,14 @@
+.vs/
+bin/
+obj/
+/packages/
+*.suo
+*.user
+
+# Local StockSharp data and connector settings
+Data/
+connection.xml
+connectionEmu.xml
+*.log
+*.dmp
+*.mdmp

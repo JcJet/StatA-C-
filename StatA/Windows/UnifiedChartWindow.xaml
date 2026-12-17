@@ -66,9 +66,6 @@
                     <Separator/>
                     <MenuItem Name="newOrderButton" Header ="Новая заявка"/>
                 </MenuItem>
-                <MenuItem Header="Отладка">
-                    <MenuItem Name ="dbgGetCandles"  Header="Получить предыдущие свечи" Click="dbgGetCandles_Click"/>
-                </MenuItem>
             </Menu>
 
         </Grid>

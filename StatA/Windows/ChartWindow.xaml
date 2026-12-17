@@ -63,9 +63,6 @@
                     <Separator/>
                     <MenuItem Header="Параметры стратегии..."/>
                 </MenuItem>
-                <MenuItem Header="Отладка">
-                    <MenuItem Name ="dbgGetCandles"  Header="Получить предыдущие свечи" Click="dbgGetCandles_Click"/>
-                </MenuItem>
             </Menu>
 
         </Grid>

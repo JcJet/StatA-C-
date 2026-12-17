@@ -40,7 +40,6 @@ namespace StatA.Strategies
     {
         private UnifiedChartWindow _window;
         private IChart _chart;
-        private ChartArea _candlesArea, _indicatorsArea, _indicatorsArea2;
         private ChartCandleElement _candlesElem1, _candlesElem2; //элементы графика, отображающие инструменты(нормированно и линейными графиками в одной области для наглядности)
         private ChartTradeElement _tradesElem;
         private ChartIndicatorElement _statElem;

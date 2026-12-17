@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,7 +15,6 @@ using StatA.Classes;
 using StatA.Strategies;
 using StockSharp.Algo.Candles;
 using StockSharp.Algo.Indicators;
-using StockSharp.Algo.Storages;
 using StockSharp.Messages;
 using StockSharp.Xaml.Charting;
 using StockSharp.Algo.Strategies;
@@ -30,14 +28,12 @@ namespace StatA.Windows
     {
         public ChartArea candlesArea, indicatorsArea, indicatorsArea2;
         public ChartCandleElement chartCandleElement1, chartCandleElement2;
-        private ChartTradeElement chartTradeElement;
         private ChartIndicatorElement chartVolumeElement;
         private ChartIndicatorElement chartStationarityElement;
         private ChartIndicatorElement chartSpreadElement;
         private ChartIndicatorElement chartMovingAverageElement;
         private ChartIndicatorElement[] chartStandardDeviationElement;
         public ChartWindow.WindowSettings settings;
-        private IMarketDataStorage<CandleMessage> candleStorage;
         private VolumeIndicator volumeIndicator;
         //private ArbitrageIndicator arbitrageIndicator; //ComplexIndicatorValue - ошибка в метоже Draw() графика... Также как и ADX (TODO: разобраться, как разместить комплексный индикатор)
         private Stationarity stationarityIndicator;
@@ -90,7 +86,6 @@ namespace StatA.Windows
             };
             chartCandleElement1 = new ChartCandleElement();
             chartCandleElement2 = new ChartCandleElement();
-            //chartTradeElement = new ChartTradeElement();
             //Инициализация области графика
             candlesArea = new ChartArea(); 
             indicatorsArea = new ChartArea();
@@ -248,7 +243,7 @@ namespace StatA.Windows
             //TODO: задание инструментов для каждого экземпляра стратегии
             var sec1 = StaticData.CurrPair.FirstBasket;
             var sec2 = StaticData.CurrPair.SecondBasket;
-            SelectedStrategy.InitStrategy(this, Chart1, chartCandleElement1, chartCandleElement2, chartTradeElement,
+            SelectedStrategy.InitStrategy(this, Chart1, chartCandleElement1, chartCandleElement2, null,
                 spreadIndicator,
                 chartSpreadElement, movingAverage, chartMovingAverageElement, standardDeviation,
                 chartStandardDeviationElement, stationarityIndicator, chartStationarityElement, candleManager, sec1,
@@ -276,23 +271,6 @@ namespace StatA.Windows
         private void RefreshBtn_Click(object sender, RoutedEventArgs e)
         {
             //SetCandleSource();
-        }
-
-        private void dbgGetCandles_Click(object sender, RoutedEventArgs e)
-        {
-            //var candleManagerTmp = new CandleManager(StaticData.Connector);
-            //var series = StaticData.CurrPair.FirstBasket.TimeFrame(settings.timeFrame);
-            //var candles = candleManagerTmp.GetCandles<TimeFrameCandle>(series, 100);
-            //foreach (var candle in candles)
-            //{
-            //    Debug.WriteLine(candle.ToString());
-            //}
-            //candleManagerTmp.Dispose();
-            var candles = candleStorage.Load(DateTime.Today);
-            foreach (var candle in candles)
-            {
-                Debug.WriteLine(candle.ToString());
-            }
         }
 
     }
